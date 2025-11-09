@@ -1,0 +1,191 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(52, 52, 74, 0.9), rgba(31, 31, 46, 1));
+  color: #f5f6ff;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.login {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+.login__panel {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 24px;
+  border: 1px solid rgba(104, 104, 144, 0.25);
+  background: rgba(16, 16, 28, 0.88);
+  box-shadow: 0 25px 60px -20px rgba(5, 5, 12, 0.75);
+}
+
+:host ::ng-deep .login__panel .p-card {
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+:host ::ng-deep .login__panel .p-card-header,
+:host ::ng-deep .login__panel .p-card-body {
+  padding: clamp(2rem, 4vw, 3.5rem);
+}
+
+:host ::ng-deep .login__panel .p-card-header {
+  padding-bottom: 0;
+}
+
+:host ::ng-deep .login__panel .p-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.login__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login__header h1 {
+  font-size: clamp(1.8rem, 1.6rem + 1vw, 2.4rem);
+  margin: 0;
+  font-weight: 600;
+}
+
+.login__header p {
+  margin: 0;
+  color: rgba(218, 219, 255, 0.8);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.brand-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(58, 58, 90, 0.5);
+  color: #bdbdff;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: rgba(236, 237, 255, 0.85);
+}
+
+.field label {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.field.field--invalid label {
+  color: #ff91a3;
+}
+
+:host ::ng-deep .field .p-inputtext {
+  width: 100%;
+}
+
+:host ::ng-deep .field.field--invalid .p-inputtext {
+  border-color: rgba(255, 93, 117, 0.65);
+  box-shadow: 0 0 0 3px rgba(255, 93, 117, 0.2);
+}
+
+:host ::ng-deep .field__message {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.login__options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(229, 230, 255, 0.8);
+}
+
+:host ::ng-deep .remember .p-checkbox {
+  width: 18px;
+  height: 18px;
+}
+
+.link {
+  color: #9c9cff;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #c5c5ff;
+  text-decoration: underline;
+}
+
+:host ::ng-deep .login__submit {
+  width: 100%;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  padding-block: 0.85rem;
+  background: linear-gradient(135deg, #5454ff, #8f7bff);
+  border: none;
+}
+
+:host ::ng-deep .login__submit:hover {
+  filter: brightness(1.05);
+}
+
+:host ::ng-deep .login__submit:focus-visible {
+  box-shadow: 0 0 0 3px rgba(123, 123, 253, 0.3);
+}
+
+:host ::ng-deep .login__status {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .login__header {
+    text-align: center;
+    align-items: center;
+  }
+
+  .brand-chip {
+    align-self: center;
+  }
+
+  .login__options {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .link {
+    order: 2;
+  }
+}
+

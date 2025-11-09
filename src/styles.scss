@@ -1,0 +1,31 @@
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+:root {
+  color-scheme: light dark;
+  --mindforge-primary: #1f1f2e;
+  --mindforge-surface: #14141f;
+  --mindforge-text: #f5f6ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--mindforge-primary);
+  color: var(--mindforge-text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}

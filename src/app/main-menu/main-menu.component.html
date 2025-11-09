@@ -1,0 +1,136 @@
+<div class="main-menu">
+  <aside class="main-menu__sidebar">
+    <div class="sidebar__brand">
+      <span>Mind</span>
+      <br>
+      <span>Forge PDI</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <button
+        type="button"
+        class="nav__item"
+        [class.nav__item--active]="activeSection === 'dashboard'"
+        (click)="navigateTo('dashboard')"
+      >
+        <span class="nav__icon">
+          <i class="pi pi-home"></i>
+        </span>
+        <span class="nav__label">Dashboard</span>
+        <span class="nav__underline"></span>
+      </button>
+      <button
+        type="button"
+        class="nav__item"
+        [class.nav__item--active]="activeSection === 'perfil'"
+        (click)="navigateTo('perfil')"
+      >
+        <span class="nav__icon">
+          <i class="pi pi-user"></i>
+        </span>
+        <span class="nav__label">Perfil</span>
+        <span class="nav__underline"></span>
+      </button>
+      <button
+        type="button"
+        class="nav__item"
+        [class.nav__item--active]="activeSection === 'competencias'"
+        (click)="navigateTo('competencias')"
+      >
+        <span class="nav__icon">
+          <i class="pi pi-lightbulb"></i>
+        </span>
+        <span class="nav__label">Competências</span>
+      </button>
+      <button
+        type="button"
+        class="nav__item"
+        [class.nav__item--active]="activeSection === 'trilhas'"
+        (click)="navigateTo('trilhas')"
+      >
+        <span class="nav__icon">
+          <i class="pi pi-flag"></i>
+        </span>
+        <span class="nav__label">Trilhas</span>
+      </button>
+      <button
+        type="button"
+        class="nav__item"
+        [class.nav__item--active]="activeSection === 'alertas'"
+        (click)="navigateTo('alertas')"
+      >
+        <span class="nav__icon">
+          <i class="pi pi-bell"></i>
+        </span>
+        <span class="nav__label">Alertas</span>
+        <span class="nav__badge">9</span>
+      </button>
+    </nav>
+
+    <button type="button" class="sidebar__logout" (click)="logout()">
+      <span class="sidebar__logout-icon">
+        <i class="pi pi-sign-out"></i>
+      </span>
+      <span class="sidebar__logout-label">Sair</span>
+    </button>
+  </aside>
+  <div class="main-menu__main">
+    <header class="main-menu__header">
+      <div class="header__profile">
+        <span class="header__user">{{userName}}</span>
+        <span class="header__avatar">{{userName.slice(0, 2).toUpperCase()}}</span>
+      </div>
+    </header>
+
+    <section class="main-menu__content">
+      <ng-container [ngSwitch]="activeSection">
+        <ng-container *ngSwitchCase="'dashboard'">
+          <div class="content__card-grid">
+            <article class="chart-card">
+              <div class="chart-card__chart chart-card__chart--one"></div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-card__chart chart-card__chart--two"></div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-card__chart chart-card__chart--three"></div>
+            </article>
+          </div>
+
+          <section class="content__panel"></section>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'perfil'">
+          <div class="profile-grid">
+            <article class="profile-card">
+              <p><strong>Nome:</strong> {{ userName }}</p>
+              <p><strong>DISC:</strong> CAUTELA</p>
+              <br>
+              <p><strong>Foco:</strong> Regras, precisão, qualidade.</p>
+              <p><strong>Características:</strong> Analíticos, detalhistas, organizados e metódicos.</p>
+              <p>Estilo de comunicação: Formal e lógico, preferem dados e estrutura.</p>
+              <p><strong>Motivação:</strong> Fazer o certo com excelência.</p>
+              <p>Pontos de atenção: Podem ser excessivamente críticos ou indecisos diante de riscos.</p>
+            </article>
+
+            <article class="profile-disc">
+              <div class="profile-disc__circle">C</div>
+            </article>
+
+            <article class="profile-placeholder"></article>
+          </div>
+        </ng-container>
+
+        <ng-container *ngSwitchDefault>
+          <div class="not-found">
+            <h2>Oops! Conteúdo não disponível ainda.</h2>
+            <p>Estamos preparando esta área para você. Enquanto isso, continue explorando o dashboard ou volte ao perfil.</p>
+            <button type="button" class="not-found__cta" (click)="navigateTo('dashboard')">
+              Voltar ao Dashboard
+            </button>
+          </div>
+        </ng-container>
+      </ng-container>
+    </section>
+  </div>
+</div>

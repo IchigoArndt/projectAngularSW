@@ -1,0 +1,74 @@
+<main class="login">
+  <p-card class="login__panel" aria-labelledby="login-title">
+    <ng-template pTemplate="header">
+      <header class="login__header">
+        <span class="brand-chip">Mind Forge PDI</span>
+        <h1 id="login-title">Bem-vindo de volta</h1>
+        <p>Entre para continuar seu Plano de Desenvolvimento Individual.</p>
+      </header>
+    </ng-template>
+
+    <form class="login__form" [formGroup]="loginForm" (ngSubmit)="submit()">
+      <div class="field" [class.field--invalid]="emailControl?.invalid && emailControl?.touched">
+        <label for="email">E-mail</label>
+        <input
+          pInputText
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="nome@mindforge.com"
+          autocomplete="email"
+        />
+        @if (emailControl?.invalid && emailControl?.touched) {
+          <p-message severity="error" text="Informe um e-mail válido." styleClass="field__message"></p-message>
+        }
+      </div>
+
+      <div class="field" [class.field--invalid]="passwordControl?.invalid && passwordControl?.touched">
+        <label for="password">Senha</label>
+        <input
+          pInputText
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Digite sua senha"
+          autocomplete="current-password"
+        />
+        @if (passwordControl?.invalid && passwordControl?.touched) {
+          <p-message
+            severity="error"
+            text="A senha deve ter pelo menos 6 caracteres."
+            styleClass="field__message"
+          ></p-message>
+        }
+      </div>
+
+      <div class="login__options">
+        <div class="remember">
+          <p-checkbox formControlName="rememberMe" inputId="rememberMe" binary="true"></p-checkbox>
+          <label for="rememberMe">Lembrar de mim</label>
+        </div>
+        <a href="#" class="link">Esqueci minha senha</a>
+      </div>
+
+      @if (isBrowser) {
+        <button pButton type="submit" class="login__submit">Entrar</button>
+      } @else {
+        <button type="submit" class="login__submit login__submit--fallback">Entrar</button>
+      }
+    </form>
+
+    @if (statusMessage()) {
+      <p-message severity="success" [text]="statusMessage()" styleClass="login__status"></p-message>
+    }
+
+    @if (isInvalid()) {
+      <p-message
+        severity="error"
+        text="Não foi possível enviar. Corrija os campos em destaque."
+        styleClass="login__status"
+      ></p-message>
+    }
+  </p-card>
+</main>
+
